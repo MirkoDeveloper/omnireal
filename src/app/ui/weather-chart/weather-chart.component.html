@@ -1,0 +1,42 @@
+<div class="mt-6 bg-white p-4 rounded-2xl shadow">
+  @if (loading()) {
+    <p class="text-slate-600">Loading weather data...</p>
+
+  } @else if (error()) {
+    <p class="text-red-600">{{ error() }}</p>
+
+  } @else if (chartData()) {
+
+    <div class="flex flex-wrap items-center gap-3 mb-4">
+      <label class="text-sm font-medium text-slate-700">
+        Granularity:
+      </label>
+
+      <select
+        class="border border-slate-300 rounded-lg px-2 py-1"
+        [value]="granularity()"
+        (change)="setGranularity($any($event.target).value)"
+      >
+        @for (g of granularities; track g) {
+          <option [value]="g">{{ g }}</option>
+        }
+      </select>
+
+      <button
+        (click)="downloadJSON()"
+        class="ml-auto px-3 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition"
+      >
+        Download JSON
+      </button>
+    </div>
+
+    <div class="w-full h-[700px]">
+      <canvas
+        baseChart
+        [type]="chartType"
+        [data]="chartData()!"
+        [options]="chartOptions"
+      ></canvas>
+    </div>
+  }
+</div>
